@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Matthias Boyer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1f2e;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 80%, white, transparent),
+                radial-gradient(1px 1px at 15% 60%, white, transparent),
+                radial-gradient(2px 2px at 70% 25%, white, transparent),
+                radial-gradient(1px 1px at 40% 15%, white, transparent),
+                radial-gradient(1px 1px at 85% 85%, white, transparent),
+                radial-gradient(1px 1px at 25% 45%, white, transparent),
+                radial-gradient(2px 2px at 55% 90%, white, transparent),
+                radial-gradient(1px 1px at 10% 20%, white, transparent),
+                radial-gradient(1px 1px at 45% 65%, white, transparent),
+                radial-gradient(2px 2px at 75% 45%, white, transparent),
+                radial-gradient(1px 1px at 65% 35%, white, transparent),
+                radial-gradient(1px 1px at 30% 95%, white, transparent),
+                radial-gradient(1px 1px at 95% 35%, white, transparent),
+                radial-gradient(2px 2px at 12% 75%, white, transparent),
+                radial-gradient(1px 1px at 88% 20%, white, transparent);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #242b3d;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid #3a4560;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e5a 0%, #1a2332 100%);
+            color: #ffffff;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #4a9eff;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100,100,100,0.05) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #a8d0ff;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #b8d8ff;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .contact-item:hover {
+            color: #4a9eff;
+            transform: translateY(-3px);
+        }
+
+        .content {
+            padding: 40px;
+            background: #242b3d;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.5s; }
+        .section:nth-child(2) { animation-delay: 0.6s; }
+        .section:nth-child(3) { animation-delay: 0.7s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+        .section:nth-child(5) { animation-delay: 0.9s; }
+        .section:nth-child(6) { animation-delay: 1s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #4a9eff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3a4560;
+            position: relative;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #6fb4ff;
+            transition: width 0.5s ease;
+        }
+
+        .section:hover .section-title::after {
+            width: 100%;
+        }
+
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 3px solid #4a9eff;
+            background: #2a3348;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover, .education-item:hover, .project-item:hover {
+            transform: translateX(10px);
+            border-left-color: #6fb4ff;
+            box-shadow: 0 5px 15px rgba(74, 158, 255, 0.2);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-size: 1.2em;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .item-date {
+            color: #7ab8ff;
+            font-weight: 400;
+            white-space: nowrap;
+            font-size: 0.95em;
+        }
+
+        .item-company {
+            color: #a8d0ff;
+            font-size: 1em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .item-description {
+            color: #a0a0a0;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .item-description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .item-description li {
+            margin-bottom: 5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #2a3348;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #3a4560;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: #4a9eff;
+            box-shadow: 0 8px 20px rgba(74, 158, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #4a9eff;
+            margin-bottom: 12px;
+            font-size: 1em;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #1e2737;
+            color: #b8d8ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            cursor: default;
+            border: 1px solid #3a4560;
+        }
+
+        .skill-tag:hover {
+            background: #4a9eff;
+            color: #ffffff;
+            transform: scale(1.05);
+            border-color: #6fb4ff;
+        }
+
+        .about-text {
+            color: #a0a0a0;
+            line-height: 1.8;
+            font-size: 1.05em;
+            text-align: justify;
+        }
+
+        .hobbies-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .hobby-item {
+            background: #2a3348;
+            color: #b8d8ff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #3a4560;
+        }
+
+        .hobby-item:hover {
+            background: #4a9eff;
+            color: #ffffff;
+            transform: scale(1.05) rotate(1deg);
+            border-color: #6fb4ff;
+        }
+
+        .soft-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .soft-skill {
+            background: #2a3348;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: #b8d8ff;
+            font-weight: 400;
+            border: 1px solid #3a4560;
+            transition: all 0.3s ease;
+        }
+
+        .soft-skill:hover {
+            background: #4a9eff;
+            color: #ffffff;
+            transform: translateY(-3px);
+            border-color: #6fb4ff;
+        }
+
+        .benevolat-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #2a3348;
+            border-radius: 10px;
+            border-left: 3px solid #4a9eff;
+        }
+
+        .benevolat-box h3 {
+            color: #4a9eff;
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .benevolat-box ul {
+            color: #a0a0a0;
+            line-height: 1.8;
+        }
+
+        .benevolat-box strong {
+            color: #b8d8ff;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                background: white;
+                color: black;
+            }
+            .header {
+                background: #333;
+            }
+            .skill-tag:hover, .experience-item:hover {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .header {
+                padding: 40px 20px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>MATTHIAS BOYER</h1>
+                <p class="tagline">Développeur Full Stack | Spécialiste en Intelligence Artificielle & Analyse de Données</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>boyermatthias16@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>(418) 720-7906</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>400 Rue Levasseur, Alma, Québec</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="section">
+                <h2 class="section-title">PRÉSENTATION</h2>
+                <p class="about-text">
+                    Diplômé en Techniques de l'informatique au Collège d'Alma, je suis à la recherche d'un emploi où je pourrai 
+                    mettre à profit mes compétences techniques et humaines. Passionné par les nouvelles technologies et l'innovation, 
+                    j'ai acquis de l'expérience en gestion de bases de données, en développement web et mobile, en support technique 
+                    ainsi qu'en cybersécurité au fil de mes différents stages et projets. Autonome, rigoureux et doté d'un bon esprit 
+                    d'équipe, je souhaite contribuer activement à la stabilité, à la modernisation et à l'évolution technologique d'une 
+                    entreprise innovante.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">EXPÉRIENCE PROFESSIONNELLE & STAGES</h2>
+                
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Stage Informatique</div>
+                            <div class="item-company">Hardy Construction</div>
+                        </div>
+                        <div class="item-date">2025</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Refonte et ajout de nouvelles pages du site web de Hardy Construction afin de le rendre plus moderne</li>
+                            <li>Utilisation de ScreenConnect pour le support technique à distance</li>
+                            <li>Configuration de postes et support technique</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Commis d'Inventaire</div>
+                            <div class="item-company">Adecco</div>
+                        </div>
+                        <div class="item-date">2022</div>
+                    </div>
+                    <div class="item-description">
+                        Vérification d'inventaires pour ADECCO
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Stage Médiation Scientifique</div>
+                            <div class="item-company">Université de la Réunion</div>
+                        </div>
+                        <div class="item-date">2021</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Création de vidéo de recrutement de bénévoles pour l'événement "La Nuit européenne des chercheurs"</li>
+                            <li>Utilisation d'Adobe Premiere Pro pour le montage de la vidéo</li>
+                            <li>Création de fiches InDesign</li>
+                            <li>Aide logistique pour la préparation des événements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Stage Informatique</div>
+                            <div class="item-company">Clinique Durieux</div>
+                        </div>
+                        <div class="item-date">2019</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Apprentissage sur la gestion réseau</li>
+                            <li>Installation de nouveaux routeurs</li>
+                            <li>Création d'une application d'ajout/suppression de données des patients</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">FORMATION</h2>
+                
+                <div class="education-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">DEC en Techniques de l'Informatique</div>
+                            <div class="item-company">Collège d'Alma</div>
+                        </div>
+                        <div class="item-date">2022 - 2025</div>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Licence Informatique (Non complétée)</div>
+                            <div class="item-company">Université de la Réunion</div>
+                        </div>
+                        <div class="item-date">2018 - 2021</div>
+                    </div>
+                    <div class="item-description">
+                        Équivalent au Baccalauréat
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Baccalauréat S - Science de l'Ingénieur</div>
+                            <div class="item-company">Lycée Roland Garros</div>
+                        </div>
+                        <div class="item-date">2016 - 2017</div>
+                    </div>
+                    <div class="item-description">
+                        Option Informatique et sciences du numérique (Équivalent au DEC)
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">COMPÉTENCES TECHNIQUES</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>LANGAGES DE PROGRAMMATION</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">C/C++</span>
+                            <span class="skill-tag">Swift</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">PL/pgSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>BASES DE DONNÉES</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">DuckDB</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>INTELLIGENCE ARTIFICIELLE & DATA</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">Scikit-learn</span>
+                            <span class="skill-tag">OpenAI GPT</span>
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">ETL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>DÉVELOPPEMENT WEB & MOBILE</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">API REST</span>
+                            <span class="skill-tag">WordPress</span>
+                            <span class="skill-tag">Android Studio</span>
+                            <span class="skill-tag">Xcode</span>
+                            <span class="skill-tag">iOS/Android</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>OUTILS & LOGICIELS</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Unreal Engine 5</span>
+                            <span class="skill-tag">Blender</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">IntelliJ</span>
+                            <span class="skill-tag">DataGrip</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Git</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>DESIGN & MULTIMÉDIA</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Adobe Premiere Pro</span>
+                            <span class="skill-tag">GIMP</span>
+                            <span class="skill-tag">InDesign</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #ffffff; margin-top: 30px; margin-bottom: 15px; font-weight: 400; letter-spacing: 1px;">HABILETÉS PERSONNELLES</h3>
+                <div class="soft-skills">
+                    <div class="soft-skill">Gestion du stress</div>
+                    <div class="soft-skill">Autonome</div>
+                    <div class="soft-skill">Bonne écoute</div>
+                    <div class="soft-skill">Rigoureux</div>
+                    <div class="soft-skill">Esprit d'analyse</div>
+                    <div class="soft-skill">Déterminé</div>
+                    <div class="soft-skill">Apprentissage rapide</div>
+                    <div class="soft-skill">Bilingue FR/EN</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">PROJETS RÉALISÉS</h2>
+                
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Analyse de données et prévision des ventes avec IA</div>
+                        <div class="item-date">2025</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Développement d'un modèle de prévision de ventes basé sur des données historiques avec TensorFlow</li>
+                            <li>Création de graphiques Power BI pour visualiser les tendances</li>
+                            <li>Automatisation du traitement des données</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Analyse NLP des avis clients</div>
+                        <div class="item-date">2024</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Développement d'un modèle de traitement du langage naturel pour classifier automatiquement les avis</li>
+                            <li>Extraction des mots et expressions récurrents pour détecter les tendances</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Site web de gestion de café</div>
+                        <div class="item-date">2024</div>
+                    </div>
+                    <div class="item-description">
+                        Site web connecté avec base de données SQL pour la gestion complète d'un café
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Jeu vidéo Unreal Engine 5</div>
+                        <div class="item-date">2024</div>
+                    </div>
+                    <div class="item-description">
+                        Création d'un jeu vidéo en équipe sous Unreal Engine 5
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Application mobile multiplateforme</div>
+                        <div class="item-date">2024</div>
+                    </div>
+                    <div class="item-description">
+                        Création d'une application mobile compatible iOS et Android
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Jeu mobile Android</div>
+                        <div class="item-date">2023</div>
+                    </div>
+                    <div class="item-description">
+                        Développement d'un jeu vidéo mobile sur Android Studio
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div class="item-title">Simulation de gestion de magasin</div>
+                        <div class="item-date">2022</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Développement d'un site web connecté à PostgreSQL</li>
+                            <li>Outils d'analyse de performance (ventes, stocks, clients)</li>
+                            <li>Automatisation de la suppression des cookies via script Python</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">ACTIVITÉS & LOISIRS</h2>
+                <div class="hobbies-list">
+                    <div class="hobby-item">📚 Lecture</div>
+                    <div class="hobby-item">🎨 Dessin (crayon & encre)</div>
+                    <div class="hobby-item">♟️ Échecs</div>
+                    <div class="hobby-item">🏃 Randonnée & Fitness</div>
+                    <div class="hobby-item">🎮 Création de jeux vidéo</div>
+                    <div class="hobby-item">🤝 Bénévolat</div>
+                </div>
+                
+                <div class="benevolat-box">
+                    <h3>ENGAGEMENT BÉNÉVOLE</h3>
+                    <ul>
+                        <li><strong>Festirame d'Alma</strong> - 2024 (Vente de billets moitié-moitié)</li>
+                        <li><strong>La Nuit européenne des chercheurs</strong> - 2021 (Aide logistique + guide pour visiteurs)</li>
+                        <li><strong>Experimentarium</strong> - 2021 (Aide logistique + distribution de flyers)</li>
+                        <li><strong>Game Jam</strong> - 2020 (Création d'un jeu en équipe de 6, thème "Espace")</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
